@@ -170,8 +170,15 @@ def add_test(cls, test_name, test_docstring, func, *args, **kwargs):
     name.
 
     """
-    setattr(cls, test_name, feed_data(func, test_name, test_docstring,
-            *args, **kwargs))
+    # Create a new function that wraps the original func
+    def test_method(self):
+        return func(self, *args, **kwargs)
+    
+    # Set the docstring for the new test method
+    test_method.__doc__ = test_docstring
+    
+    # Add the new test method to the class
+    setattr(cls, test_name, test_method)
 
 
 def process_file_data(cls, name, func, file_attr):
