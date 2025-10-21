@@ -223,17 +223,8 @@ def _add_tests_from_data(cls, name, func, data):
     """
     Add tests from data loaded from the data file into the class
     """
-    for i, elem in enumerate(data):
-        if isinstance(data, dict):
-            key, value = elem, data[elem]
-            test_name = mk_test_name(name, key, i)
-        elif isinstance(data, list):
-            value = elem
-            test_name = mk_test_name(name, value, i)
-        if isinstance(value, dict):
-            add_test(cls, test_name, test_name, func, **value)
-        else:
-            add_test(cls, test_name, test_name, func, value)
+    """TODO: Implement this function"""
+    pass
 
 
 def _is_primitive(obj):
